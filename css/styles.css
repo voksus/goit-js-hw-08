@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+}
+
+img {
+  display: block;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin-block-start: 0;
+  margin-block-end: 0;
+  padding-inline-start: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1128px;
+  gap: 24px;
+  padding: 24px 0;
+}
+
+.gallery-link {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc((1128px - 48px) / 3);
+  height: 200px;
+}
+
+.gallery-image {
+  /* підказка для браузера: transform може застосовувати GPU-прискорення для плавності */
+  will-change: transform; /* закоментувати у випадку використання альтернативних варіантів */
+
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* Варіант трансформації стилю з `transform: scale(...)` */
+  transition: transform 150ms ease;
+  z-index: 1;
+
+  /* Варіант трансформації для альтернативи */
+  /* transition:
+    width 250ms ease,
+    height 250ms ease; */
+}
+
+.gallery-link:hover .gallery-image,
+.gallery-link:focus .gallery-image {
+  transform: scale(1.044);
+  z-index: 2;
+}
+
+/* Версія з відносними розмірами прев'ю */
+/* .gallery-link:hover .gallery-image,
+.gallery-link:focus .gallery-image {
+  width: 104.44%;
+  height: 104%;
+  z-index: 2;
+} */
+
+/* Версія з абсолютними розмірами прев'ю */
+/* .gallery-link:hover .gallery-image,
+.gallery-link:focus .gallery-image {
+  width: 376px;
+  height: 208px;
+  z-index: 2;
+} */
